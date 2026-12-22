@@ -82,6 +82,32 @@ def slugify(text):
     return slug or "query"
 
 
+def original_filename(title, ctype, url):
+    """Keep the wiki's own file name (e.g. 'MCD2 Blub Render.png').
+
+    Only characters that are unsafe in file paths are replaced. If the wiki
+    serves a different format than the original (for example an SVG rendered
+    as PNG), the served extension is appended so the file opens correctly.
+    """
+    name = title.removeprefix("File:").strip() or "image"
+    name = re.sub(r'[/\\:*?"<>|\x00-\x1f]', "_", name).strip(" .") or "image"
+    served_ext = EXT_BY_TYPE.get(ctype) or os.path.splitext(urllib.parse.urlparse(url).path)[1].lower() or ".jpg"
+    original_ext = os.path.splitext(name)[1].lower()
+    if original_ext != served_ext:
+        name += served_ext
+    return name
+
+
+def unique_name(out_dir, name):
+    """Add _2, _3, ... before the extension if the name is already taken."""
+    stem, ext = os.path.splitext(name)
+    candidate, n = name, 2
+    while os.path.exists(os.path.join(out_dir, candidate)):
+        candidate = f"{stem}_{n}{ext}"
+        n += 1
+    return candidate
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--wiki-url", required=True, help="wiki root or api.php URL")
@@ -118,13 +144,12 @@ def main():
             print(f"skip {url}: too large", file=sys.stderr)
             continue
         ctype = ctype.split(";")[0].strip().lower()
-        ext = EXT_BY_TYPE.get(ctype) or os.path.splitext(urllib.parse.urlparse(url).path)[1].lower() or ".jpg"
-        filename = f"{len(saved) + 1:02d}{ext}"
+        title = page.get("title", "")  # e.g. "File:Example.png"
+        filename = unique_name(out_dir, original_filename(title, ctype, url))
         with open(os.path.join(out_dir, filename), "wb") as fh:
             fh.write(data)
 
         extmeta = info.get("extmetadata") or {}
-        title = page.get("title", "")  # e.g. "File:Example.png"
         saved.append({
             "file": filename,
             "source_url": url,
