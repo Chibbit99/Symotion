@@ -1,0 +1,88 @@
+name: Screenshot video
+
+on:
+  workflow_dispatch:
+    inputs:
+      timestamps:
+        description: 'Seconds after load to capture, comma separated, e.g. "5" or "1,3.5,10" (max 20 values, each up to 600)'
+        required: true
+        default: "5"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Validate inputs
+        env:
+          TIMESTAMPS: ${{ inputs.timestamps }}
+        run: |
+          if ! [[ "$TIMESTAMPS" =~ ^[0-9]+(\.[0-9]+)?(,[[:space:]]*[0-9]+(\.[0-9]+)?)*$ ]]; then
+            echo "timestamps must be numbers in seconds, comma separated (e.g. 1,3.5,10)" >&2
+            exit 1
+          fi
+          COUNT=$(echo "$TIMESTAMPS" | tr ',' '\n' | wc -l)
+          if [ "$COUNT" -gt 20 ]; then
+            echo "at most 20 timestamps are allowed" >&2
+            exit 1
+          fi
+          for t in $(echo "$TIMESTAMPS" | tr ',' ' '); do
+            if ! awk "BEGIN{exit !($t <= 600)}"; then
+              echo "each timestamp must be at most 600 seconds" >&2
+              exit 1
+            fi
+          done
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Take screenshots
+        env:
+          TIMESTAMPS: ${{ inputs.timestamps }}
+        run: |
+          # Serve the video/ folder on localhost and keep the server alive while capturing.
+          python3 -m http.server 8000 --bind 0.0.0.0 --directory video > server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do
+            curl -sf http://localhost:8000/ > /dev/null && break
+            sleep 1
+          done
+
+          python3 scripts/take_screenshots.py \
+            --url "http://localhost:8000/index.html" \
+            --timestamps "$TIMESTAMPS" \
+            --out screenshots
+
+      - name: Commit screenshots to branch
+        env:
+          TIMESTAMPS: ${{ inputs.timestamps }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          if git diff --cached --quiet; then
+            echo "No new screenshots to commit."
+            exit 0
+          fi
+          git commit -m "Screenshots at ${TIMESTAMPS}s"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload screenshots as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
