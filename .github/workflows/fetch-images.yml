@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       query:
-        description: "Search query, e.g. 'red fox'"
+        description: 'Search query, e.g. "red fox"'
         required: true
         type: string
       count:
@@ -34,7 +34,7 @@ jobs:
             exit 1
           fi
 
-      - name: Download images
+      - name: Download images from Wikimedia Commons
         env:
           QUERY: ${{ inputs.query }}
           COUNT: ${{ inputs.count }}
