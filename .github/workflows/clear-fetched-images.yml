@@ -2,6 +2,22 @@ name: Clear fetched images
 
 on:
   workflow_dispatch:
+    inputs:
+      clear_fetched_images:
+        description: "Delete the fetched-images/ folder"
+        required: false
+        default: true
+        type: boolean
+      clear_screenshots:
+        description: "Delete the screenshots/ folder"
+        required: false
+        default: false
+        type: boolean
+      clear_compilations:
+        description: "Delete the compilations/ folder"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -15,16 +31,37 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Remove fetched-images folder
+      - name: Remove selected folders
+        env:
+          CLEAR_FETCHED: ${{ inputs.clear_fetched_images }}
+          CLEAR_SCREENSHOTS: ${{ inputs.clear_screenshots }}
+          CLEAR_COMPILATIONS: ${{ inputs.clear_compilations }}
         run: |
-          if [ -d fetched-images ]; then
-            git rm -r -q --ignore-unmatch fetched-images
-            rm -rf fetched-images
-          else
-            echo "No fetched-images folder found."
+          FOLDERS=()
+          [ "$CLEAR_FETCHED" = "true" ] && FOLDERS+=(fetched-images)
+          [ "$CLEAR_SCREENSHOTS" = "true" ] && FOLDERS+=(screenshots)
+          [ "$CLEAR_COMPILATIONS" = "true" ] && FOLDERS+=(compilations)
+
+          if [ "${#FOLDERS[@]}" -eq 0 ]; then
+            echo "No folders selected."
+            exit 0
           fi
 
+          for dir in "${FOLDERS[@]}"; do
+            if [ -d "$dir" ]; then
+              git rm -r -q --ignore-unmatch "$dir"
+              rm -rf "$dir"
+              echo "Cleared $dir"
+            else
+              echo "$dir does not exist, skipping."
+            fi
+          done
+
       - name: Commit and push
+        env:
+          CLEAR_FETCHED: ${{ inputs.clear_fetched_images }}
+          CLEAR_SCREENSHOTS: ${{ inputs.clear_screenshots }}
+          CLEAR_COMPILATIONS: ${{ inputs.clear_compilations }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -32,6 +69,10 @@ jobs:
             echo "Nothing to clear."
             exit 0
           fi
-          git commit -m "Clear fetched-images folder"
+          SELECTED=()
+          [ "$CLEAR_FETCHED" = "true" ] && SELECTED+=(fetched-images)
+          [ "$CLEAR_SCREENSHOTS" = "true" ] && SELECTED+=(screenshots)
+          [ "$CLEAR_COMPILATIONS" = "true" ] && SELECTED+=(compilations)
+          git commit -m "Clear ${SELECTED[*]}"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
