@@ -1,0 +1,92 @@
+name: Compile video
+
+on:
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: "Seconds of the video tab to record (1-600)"
+        required: true
+        default: "10"
+        type: string
+      name:
+        description: "Output file name without extension (optional)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Validate inputs
+        env:
+          DURATION: ${{ inputs.duration }}
+          NAME: ${{ inputs.name }}
+        run: |
+          if ! [[ "$DURATION" =~ ^[0-9]+(\.[0-9]+)?$ ]] || ! awk "BEGIN{exit !($DURATION >= 1 && $DURATION <= 600)}"; then
+            echo "duration must be a number from 1 to 600 seconds" >&2
+            exit 1
+          fi
+          if [ -n "$NAME" ] && ! [[ "$NAME" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "name may only contain letters, numbers, dots, dashes and underscores" >&2
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Record video
+        env:
+          DURATION: ${{ inputs.duration }}
+          NAME: ${{ inputs.name }}
+        run: |
+          # Serve the video/ folder on localhost and keep the server alive while recording.
+          python3 -m http.server 8000 --bind 0.0.0.0 --directory video > server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do
+            curl -sf http://localhost:8000/ > /dev/null && break
+            sleep 1
+          done
+
+          NAME_PART="${NAME:-video}"
+          OUT="compilations/$(date -u +%Y%m%d-%H%M%S)_${NAME_PART}.mp4"
+          python3 scripts/record_video.py \
+            --url "http://localhost:8000/index.html" \
+            --duration "$DURATION" \
+            --out "$OUT"
+
+      - name: Commit video to branch
+        env:
+          DURATION: ${{ inputs.duration }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add compilations
+          if git diff --cached --quiet; then
+            echo "No new video to commit."
+            exit 0
+          fi
+          git commit -m "Compile video (${DURATION}s)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload video as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-video
+          path: compilations
+          if-no-files-found: ignore
