@@ -1,0 +1,56 @@
+{
+  "query": "dungeons",
+  "source": "https://minecraft.wiki/api.php",
+  "images": [
+    {
+      "file": "01.png",
+      "source_url": "https://minecraft.wiki/images/Icon_Dungeons_II.png?1299f",
+      "page": "https://minecraft.wiki/wiki/File%3AIcon_Dungeons_II.png",
+      "title": "Icon Dungeons II.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "02.png",
+      "source_url": "https://minecraft.wiki/images/MCD2_Cat_%28Calico%29.png?83ff3",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Cat_%28Calico%29.png",
+      "title": "MCD2 Cat (Calico).png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "03.png",
+      "source_url": "https://minecraft.wiki/images/thumb/MCD2_Hero_Pack_artwork.png/1600px-MCD2_Hero_Pack_artwork.png?70251",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Hero_Pack_artwork.png",
+      "title": "MCD2 Hero Pack artwork.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "04.png",
+      "source_url": "https://minecraft.wiki/images/MCD2_Witch.png?201c9",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Witch.png",
+      "title": "MCD2 Witch.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "05.png",
+      "source_url": "https://minecraft.wiki/images/Dark-Dungeons-tabs-hydra-HiDPI.png?a1c13",
+      "page": "https://minecraft.wiki/wiki/File%3ADark-Dungeons-tabs-hydra-HiDPI.png",
+      "title": "Dark-Dungeons-tabs-hydra-HiDPI.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    }
+  ]
+}
