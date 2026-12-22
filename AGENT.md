@@ -57,7 +57,7 @@ Searches any MediaWiki site (for example `https://minecraft.wiki/`) for images.
 - Output: `fetched-images/<wiki-host>/<query>/`, with original file names and an `attribution.json`.
 - Images from non-open wikis are usually copyrighted. Check the license before reusing them in a video.
 
-### Clear fetched images (`clear-fetched-images.yml`)
+### Clear outputs (`clear-outputs.yml`)
 Deletes the selected output folders and commits the change. Only run it when the user asks.
 - `clear_fetched_images` (checkbox): delete `fetched-images/`. Default on.
 - `clear_screenshots` (checkbox): delete `screenshots/`. Default off.

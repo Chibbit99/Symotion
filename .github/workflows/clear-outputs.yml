@@ -1,4 +1,4 @@
-name: Clear fetched images
+name: Clear outputs
 
 on:
   workflow_dispatch:
