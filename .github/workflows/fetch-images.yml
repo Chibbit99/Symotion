@@ -1,0 +1,65 @@
+name: Fetch images
+
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Search query, e.g. 'red fox'"
+        required: true
+        type: string
+      count:
+        description: "How many images to save (1-20)"
+        required: false
+        default: "5"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Validate inputs
+        env:
+          COUNT: ${{ inputs.count }}
+        run: |
+          if ! [[ "$COUNT" =~ ^[0-9]+$ ]] || [ "$COUNT" -lt 1 ] || [ "$COUNT" -gt 20 ]; then
+            echo "count must be an integer from 1 to 20" >&2
+            exit 1
+          fi
+
+      - name: Download images
+        env:
+          QUERY: ${{ inputs.query }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          python3 scripts/fetch_images.py --query "$QUERY" --count "$COUNT" --out fetched-images
+
+      - name: Commit images to branch
+        env:
+          QUERY: ${{ inputs.query }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fetched-images
+          if git diff --cached --quiet; then
+            echo "No new images to commit."
+            exit 0
+          fi
+          git commit -m "Fetch images for query: $QUERY"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload images as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fetched-images
+          path: fetched-images
+          if-no-files-found: ignore
