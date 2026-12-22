@@ -18,6 +18,16 @@ Instructions for AI agents working in this repo. Symotion lets you create an HTM
 3. Decide how long the video runs and when key moments happen. Screenshot timestamps count seconds after the page finishes loading.
 4. Commit your changes, then run the workflows below on the branch you're working on.
 
+## Verifying the video
+
+You most likely **cannot view video files** (MP4 recordings). Do not rely on **Compile video** to check your work. Verify with screenshots instead:
+
+1. Run **Screenshot video** with timestamps that cover the key moments, for example `0.5,2,4,6`.
+2. Open the PNG files in `screenshots/` with your image viewer (`read_file` or similar).
+3. Check the layout, text, colours, and state at each timestamp. If something is wrong, fix `video/` and screenshot again.
+
+Use **Compile video** only when the user wants the MP4 itself. Its output is for the user to watch.
+
 ## GitHub Actions tools
 
 All tools are manual (`workflow_dispatch`). Run them from the **Actions** tab, or from the CLI with `gh workflow run <file> -f <input>=<value> --ref <branch>`. Each tool that writes output commits it back to the branch it ran on.
@@ -48,11 +58,14 @@ Searches any MediaWiki site (for example `https://minecraft.wiki/`) for images.
 - Images from non-open wikis are usually copyrighted. Check the license before reusing them in a video.
 
 ### Clear fetched images (`clear-fetched-images.yml`)
-Deletes the whole `fetched-images/` folder and commits the change. It has no inputs. Only run it when the user asks.
+Deletes the selected output folders and commits the change. Only run it when the user asks.
+- `clear_fetched_images` (checkbox): delete `fetched-images/`. Default on.
+- `clear_screenshots` (checkbox): delete `screenshots/`. Default off.
+- `clear_compilations` (checkbox): delete `compilations/`. Default off.
 
 ## Workflow
 
 1. Build the video in `video/` following the rules above.
 2. Fetch any images you need with the fetch tools, then reference them from `video/` (copy or move them into `video/` first, since the video can only use files under `video/`).
-3. Run **Compile video** to produce an MP4, and/or **Screenshot video** to check specific moments.
+3. Verify with **Screenshot video** and view the PNGs (see "Verifying the video"). Run **Compile video** only when the user wants the MP4.
 4. Read the run logs (`gh run view <id> --log`) if a run fails, fix the cause, and run it again.
