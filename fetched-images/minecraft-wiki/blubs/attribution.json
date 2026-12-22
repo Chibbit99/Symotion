@@ -1,0 +1,56 @@
+{
+  "query": "Blubs",
+  "source": "https://minecraft.wiki/api.php",
+  "images": [
+    {
+      "file": "01.webp",
+      "source_url": "https://minecraft.wiki/images/MCD2_Blub_Mark_Watson.webp?e7b3f",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Blub_Mark_Watson.webp",
+      "title": "MCD2 Blub Mark Watson.webp",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "02.jpg",
+      "source_url": "https://minecraft.wiki/images/thumb/MCD2_Blub_Plush_%28ESE%29.jpg/1600px-MCD2_Blub_Plush_%28ESE%29.jpg?e9740",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Blub_Plush_%28ESE%29.jpg",
+      "title": "MCD2 Blub Plush (ESE).jpg",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "03.png",
+      "source_url": "https://minecraft.wiki/images/MCD2_Blub_Render.png?242a6",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Blub_Render.png",
+      "title": "MCD2 Blub Render.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "04.gif",
+      "source_url": "https://minecraft.wiki/images/MCD2_Blub_Pet_Walk.gif?e505d",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Blub_Pet_Walk.gif",
+      "title": "MCD2 Blub Pet Walk.gif",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "05.png",
+      "source_url": "https://minecraft.wiki/images/Dungeons2Sprite_blub.png?704c7",
+      "page": "https://minecraft.wiki/wiki/File%3ADungeons2Sprite_blub.png",
+      "title": "Dungeons2Sprite blub.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    }
+  ]
+}
