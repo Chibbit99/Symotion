@@ -1,0 +1,37 @@
+name: Clear fetched images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Remove fetched-images folder
+        run: |
+          if [ -d fetched-images ]; then
+            git rm -r -q --ignore-unmatch fetched-images
+            rm -rf fetched-images
+          else
+            echo "No fetched-images folder found."
+          fi
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "Nothing to clear."
+            exit 0
+          fi
+          git commit -m "Clear fetched-images folder"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
