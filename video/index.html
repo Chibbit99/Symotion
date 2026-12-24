@@ -3,125 +3,350 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Sift</title>
+  <title>The Sift - Minecraft's New Dimension</title>
   <style>
+    /* 20-second YouTube-style episode. Every scene is timed with --start and --len. */
+    :root {
+      --ink: #1d1d1d;
+      --pixel: "Courier New", Courier, monospace;
+    }
+
     html, body {
       margin: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0b0a1f;
-      font-family: "Trebuchet MS", "Verdana", sans-serif;
+      background: #000;
+      font-family: var(--pixel);
+      image-rendering: pixelated;
     }
 
-    /* Animated neon backdrop: blue to pink, drifting slowly. */
-    .backdrop {
-      position: absolute;
-      inset: -20%;
-      background:
-        radial-gradient(circle at 30% 40%, rgba(60, 200, 255, 0.55), transparent 45%),
-        radial-gradient(circle at 70% 60%, rgba(255, 90, 200, 0.55), transparent 45%),
-        linear-gradient(135deg, #0b1d4a, #3a0f4a);
-      animation: drift 12s ease-in-out infinite alternate;
-    }
-
-    @keyframes drift {
-      from { transform: translate(-3%, -2%) rotate(0deg); }
-      to   { transform: translate(3%, 2%) rotate(4deg); }
-    }
-
-    /* Pixel-style blocks rising from the bottom, like sculk and foliage. */
-    .blocks {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 26%;
-      background:
-        repeating-linear-gradient(90deg, #1ee3d0 0 80px, transparent 80px 96px),
-        linear-gradient(#1b7fa8, #0d3350);
-      clip-path: polygon(0 40%, 8% 20%, 16% 35%, 27% 10%, 38% 30%, 50% 15%, 62% 35%, 74% 12%, 86% 32%, 100% 18%, 100% 100%, 0 100%);
-      opacity: 0.85;
-    }
-
-    .scene {
+    .stage {
       position: absolute;
       inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #ffffff;
-      padding: 0 8%;
+      overflow: hidden;
+    }
+
+    /* Hero shot of the Sift with a slow zoom. */
+    .hero {
+      position: absolute;
+      inset: -4%;
+      background: url("assets/sift-hero.png") center / cover no-repeat;
+      image-rendering: pixelated;
+      animation: zoom 20s linear forwards;
+    }
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.12); }
+    }
+
+    /* Dark veil so text stays readable on top of the hero. */
+    .veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.65));
+    }
+
+    /* Grass and dirt bands along the bottom, like a Minecraft world edge. */
+    .ground {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 22%;
+      background: url("assets/grass-dirt.png") 0 0 / 180px 180px repeat;
+      border-top: 10px solid #4ca03a;
       box-sizing: border-box;
+      box-shadow: inset 0 -8px 0 rgba(0,0,0,0.25);
+    }
+
+    /* YouTube-style red progress bar across the top. */
+    .progress {
+      position: absolute;
+      top: 0; left: 0;
+      height: 10px;
+      width: 0;
+      background: #ff0033;
+      box-shadow: 0 0 12px #ff0033;
+      animation: progress 20s linear forwards;
+      z-index: 10;
+    }
+    @keyframes progress {
+      to { width: 100%; }
+    }
+
+    /* Generic scene: fades in, holds, fades out. */
+    .scene {
+      position: absolute;
+      left: 0; right: 0;
+      text-align: center;
+      color: #fff;
       opacity: 0;
-      animation: scene 12s linear infinite;
+      animation: fade var(--len, 3s) ease both;
+      animation-delay: var(--start, 0s);
+      z-index: 5;
+    }
+    @keyframes fade {
+      0%   { opacity: 0; transform: translateY(24px); }
+      8%   { opacity: 1; transform: translateY(0); }
+      88%  { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-16px); }
     }
 
-    .scene h1 {
-      font-size: 9vw;
-      margin: 0;
-      letter-spacing: 0.02em;
-      text-shadow: 0 0 24px #3cc8ff, 0 0 48px #ff5ac8;
+    /* Big blocky title with a Minecraft-style drop shadow. */
+    .title {
+      top: 26%;
+      font-size: 11vw;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-shadow:
+        4px 4px 0 #3b2a14,
+        8px 8px 0 #1a1208,
+        0 0 30px rgba(120, 230, 255, 0.6);
+      animation: pop 3.2s ease-out both, fade 3.5s ease both;
+      animation-delay: 0.2s, 0.2s;
+    }
+    @keyframes pop {
+      0%   { transform: scale(0.4); opacity: 0; }
+      60%  { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
-    .scene p {
-      font-size: 3.6vw;
-      margin: 0.6em 0 0;
-      line-height: 1.3;
-      max-width: 22em;
-      text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
-    }
-
-    .scene .kicker {
-      font-size: 2.2vw;
+    .kicker {
+      font-size: 3.2vw;
+      font-weight: 700;
+      color: #ffe066;
       text-transform: uppercase;
-      letter-spacing: 0.3em;
-      color: #7fe9ff;
+      letter-spacing: 0.12em;
+      text-shadow: 3px 3px 0 #000;
     }
 
-    /* Each scene is visible for 3 seconds in a 12 second loop. */
-    .s1 { animation-delay: 0s; }
-    .s2 { animation-delay: 3s; }
-    .s3 { animation-delay: 6s; }
-    .s4 { animation-delay: 9s; }
-
-    @keyframes scene {
-      0%   { opacity: 0; transform: translateY(20px); }
-      6%   { opacity: 1; transform: translateY(0); }
-      22%  { opacity: 1; transform: translateY(0); }
-      28%  { opacity: 0; transform: translateY(-20px); }
-      100% { opacity: 0; }
+    .big {
+      font-size: 5vw;
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 4px 4px 0 #000;
+      padding: 0 8%;
+      margin: 0.4em 0 0;
     }
 
-    /* Scene timing comes from animation-delay; the loop repeats every 12 seconds. */
-    .scene.s1 { animation-name: scene; }
+    /* YouTube-style lower third that slides in from the left. */
+    .lower {
+      left: 0;
+      right: auto;
+      bottom: 26%;
+      width: 62%;
+      text-align: left;
+      padding-left: 4%;
+      box-sizing: border-box;
+      animation: slide var(--len, 3.6s) ease both;
+      animation-delay: var(--start, 0s);
+      opacity: 0;
+    }
+    @keyframes slide {
+      0%   { opacity: 0; transform: translateX(-60px); }
+      10%  { opacity: 1; transform: translateX(0); }
+      88%  { opacity: 1; transform: translateX(0); }
+      100% { opacity: 0; transform: translateX(-30px); }
+    }
+    .lower .panel {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.72);
+      border-left: 10px solid #5bd24a;
+      padding: 16px 26px;
+      box-shadow: 6px 6px 0 #000;
+    }
+    .lower .name {
+      font-size: 3.2vw;
+      font-weight: 900;
+      color: #5bd24a;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .lower .desc {
+      font-size: 2.6vw;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    /* Big stat counter, like a YouTube callout. */
+    .stat {
+      top: 34%;
+      font-size: 14vw;
+      font-weight: 900;
+      color: #7ff0ff;
+      text-shadow: 6px 6px 0 #0a2a33, 0 0 30px #7ff0ff;
+    }
+
+    /* Subscribe button that pulses at the end. */
+    .subscribe {
+      top: 30%;
+      display: inline-block;
+      background: #ff0033;
+      color: #fff;
+      font-size: 4.2vw;
+      font-weight: 900;
+      padding: 20px 46px;
+      border: 6px solid #000;
+      box-shadow: 8px 8px 0 #000;
+      letter-spacing: 0.08em;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: fade 3.5s ease both, pulse 0.9s ease-in-out infinite alternate;
+      animation-delay: 16.5s, 16.5s;
+    }
+    @keyframes pulse {
+      from { transform: translateX(-50%) scale(1); }
+      to   { transform: translateX(-50%) scale(1.06); }
+    }
+
+    /* Minecraft hotbar at the bottom, with a selector that moves across the slots. */
+    .hotbar {
+      position: absolute;
+      left: 50%;
+      bottom: 2.5%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 4px solid #000;
+      z-index: 6;
+    }
+    .slot {
+      width: 7vw;
+      height: 7vw;
+      max-width: 84px;
+      max-height: 84px;
+      min-width: 48px;
+      min-height: 48px;
+      background: #8b8b8b;
+      border: 4px solid #373737;
+      box-sizing: border-box;
+      position: relative;
+    }
+    .slot.item-sift { background: linear-gradient(#ff7a8a, #e0505f); }
+    .slot.item-blub { background: linear-gradient(#9fe3ff, #4aa6d6); }
+    .slot.item-grass { background: linear-gradient(#5bd24a 0 30%, #8b5a2b 30%); }
+    .slot.item-sculk { background: linear-gradient(#1f4f5a, #0c2a33); }
+    .selector {
+      position: absolute;
+      left: 50%;
+      bottom: 2.5%;
+      width: 8.2vw;
+      height: 8.2vw;
+      max-width: 96px;
+      max-height: 96px;
+      min-width: 56px;
+      min-height: 56px;
+      transform: translateX(-50%);
+      border: 4px solid #fff;
+      box-sizing: border-box;
+      z-index: 7;
+      animation: select 20s steps(9, end) forwards;
+      pointer-events: none;
+    }
+    @keyframes select {
+      /* 9 slots, each change is an equal step across the 20 seconds. */
+      0%    { transform: translateX(calc(-50% - 4 * (8.2vw + 6px))); }
+      11.1% { transform: translateX(calc(-50% - 3 * (8.2vw + 6px))); }
+      22.2% { transform: translateX(calc(-50% - 2 * (8.2vw + 6px))); }
+      33.3% { transform: translateX(calc(-50% - 1 * (8.2vw + 6px))); }
+      44.4% { transform: translateX(-50%); }
+      55.5% { transform: translateX(calc(-50% + 1 * (8.2vw + 6px))); }
+      66.6% { transform: translateX(calc(-50% + 2 * (8.2vw + 6px))); }
+      77.7% { transform: translateX(calc(-50% + 3 * (8.2vw + 6px))); }
+      88.8%, 100% { transform: translateX(calc(-50% + 4 * (8.2vw + 6px))); }
+    }
+
+    /* Chat-style notification that pops up as a viewer comment. */
+    .chat {
+      top: 9%;
+      right: 4%;
+      left: auto;
+      text-align: left;
+      width: 34%;
+      font-size: 2.2vw;
+      color: #fff;
+      background: rgba(0,0,0,0.6);
+      border-left: 6px solid #ffe066;
+      padding: 12px 18px;
+      box-sizing: border-box;
+      animation: fade 4s ease both;
+      animation-delay: 8.5s;
+    }
+    .chat b { color: #ffe066; }
+
+    /* Looping heart and like counter in the corner. */
+    .likes {
+      position: absolute;
+      top: 6%;
+      left: 4%;
+      font-size: 2.4vw;
+      color: #fff;
+      text-shadow: 3px 3px 0 #000;
+      z-index: 6;
+    }
   </style>
 </head>
 <body>
-  <div class="backdrop"></div>
-  <div class="blocks"></div>
+  <div class="stage">
+    <div class="hero"></div>
+    <div class="veil"></div>
+    <div class="ground"></div>
+  </div>
 
-  <section class="scene s1">
-    <div class="kicker">Minecraft</div>
-    <h1>The Sift</h1>
-    <p>The fourth dimension</p>
+  <div class="progress"></div>
+
+  <!-- 0-4s: title card -->
+  <section class="scene title" style="--start:0.2s;--len:4s;">THE SIFT</section>
+  <section class="scene kicker" style="top:50%;--start:1.6s;--len:3.2s;">Minecraft's 4th Dimension</section>
+
+  <!-- 4-7s: hook -->
+  <section class="scene big" style="top:36%;--start:4.2s;--len:3s;">
+    Is this the new dimension?!
   </section>
 
-  <section class="scene s2">
-    <div class="kicker">First new dimension</div>
-    <p>The first in over 14 years, joining the Overworld, the Nether and the End.</p>
+  <!-- 7-10s: lower third, the facts -->
+  <section class="scene lower" style="--start:7.2s;--len:3.4s;">
+    <div class="panel">
+      <div class="name">First in 14+ years</div>
+      <div class="desc">Joins the Overworld, Nether and End</div>
+    </div>
   </section>
 
-  <section class="scene s3">
-    <div class="kicker">Debut</div>
-    <p>It first appeared in Minecraft Dungeons II, launching September 29, 2026.</p>
+  <!-- 10-13s: stat -->
+  <section class="scene stat" style="--start:10.3s;--len:3s;">14<span style="font-size:4vw;color:#fff;text-shadow:4px 4px 0 #000;"> YEARS</span></section>
+  <section class="scene kicker" style="top:58%;--start:10.3s;--len:3s;">since the last dimension</section>
+
+  <!-- 13-16s: debut and blub -->
+  <section class="scene lower" style="--start:13.2s;--len:3.2s;">
+    <div class="panel">
+      <div class="name">Debut: Dungeons II</div>
+      <div class="desc">Launched September 29, 2026</div>
+    </div>
   </section>
 
-  <section class="scene s4">
-    <div class="kicker">Coming in 2027</div>
-    <p>Arriving in Minecraft Java and Bedrock, with a rabbit-like blub as its native mob.</p>
+  <!-- 16-20s: outro -->
+  <section class="scene subscribe" style="top:34%;--start:16.5s;--len:3.5s;">SUBSCRIBE</section>
+  <section class="scene big" style="top:58%;--start:16.5s;--len:3.5s;">
+    Coming in 2027 to Java &amp; Bedrock
   </section>
+
+  <!-- Viewer comment pop-up -->
+  <div class="scene chat" style="--start:8.5s;--len:4s;"><b>Player123</b>: the blub is SO cute</div>
+
+  <!-- Minecraft hotbar -->
+  <div class="hotbar">
+    <div class="slot item-grass"></div>
+    <div class="slot item-sculk"></div>
+    <div class="slot item-sift"></div>
+    <div class="slot item-blub"></div>
+    <div class="slot item-sift"></div>
+    <div class="slot item-grass"></div>
+    <div class="slot item-sculk"></div>
+    <div class="slot item-blub"></div>
+    <div class="slot item-sift"></div>
+  </div>
+  <div class="selector"></div>
 </body>
 </html>
