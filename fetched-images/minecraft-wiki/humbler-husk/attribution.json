@@ -1,0 +1,56 @@
+{
+  "query": "Humbler Husk",
+  "source": "https://minecraft.wiki/api.php",
+  "images": [
+    {
+      "file": "Dungeons2Sprite humbler-huskland.png",
+      "source_url": "https://minecraft.wiki/images/Dungeons2Sprite_humbler-huskland.png?ac558",
+      "page": "https://minecraft.wiki/wiki/File%3ADungeons2Sprite_humbler-huskland.png",
+      "title": "Dungeons2Sprite humbler-huskland.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "MCD2 Humbler Husk (texture).png",
+      "source_url": "https://minecraft.wiki/images/MCD2_Humbler_Husk_%28texture%29.png?37394",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Humbler_Husk_%28texture%29.png",
+      "title": "MCD2 Humbler Husk (texture).png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "MCD2 Humbler husk 2.png",
+      "source_url": "https://minecraft.wiki/images/thumb/MCD2_Humbler_husk_2.png/1600px-MCD2_Humbler_husk_2.png?1a2c1",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Humbler_husk_2.png",
+      "title": "MCD2 Humbler husk 2.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "MCD2 Humbler husk inside 2.png",
+      "source_url": "https://minecraft.wiki/images/thumb/MCD2_Humbler_husk_inside_2.png/1600px-MCD2_Humbler_husk_inside_2.png?23f91",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Humbler_husk_inside_2.png",
+      "title": "MCD2 Humbler husk inside 2.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "MCD2 Humbler husk inside 3.png",
+      "source_url": "https://minecraft.wiki/images/thumb/MCD2_Humbler_husk_inside_3.png/1600px-MCD2_Humbler_husk_inside_3.png?1a2c1",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Humbler_husk_inside_3.png",
+      "title": "MCD2 Humbler husk inside 3.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    }
+  ]
+}
