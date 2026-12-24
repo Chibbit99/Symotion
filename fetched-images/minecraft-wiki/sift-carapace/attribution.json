@@ -1,0 +1,26 @@
+{
+  "query": "Sift Carapace",
+  "source": "https://minecraft.wiki/api.php",
+  "images": [
+    {
+      "file": "Sift tides effects.png",
+      "source_url": "https://minecraft.wiki/images/Sift_tides_effects.png?4f7a0",
+      "page": "https://minecraft.wiki/wiki/File%3ASift_tides_effects.png",
+      "title": "Sift tides effects.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "MCD2 Blub Fungal Render.png",
+      "source_url": "https://minecraft.wiki/images/MCD2_Blub_Fungal_Render.png?6f9f7",
+      "page": "https://minecraft.wiki/wiki/File%3AMCD2_Blub_Fungal_Render.png",
+      "title": "MCD2 Blub Fungal Render.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    }
+  ]
+}
