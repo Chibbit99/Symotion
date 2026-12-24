@@ -1,0 +1,56 @@
+{
+  "query": "Sift",
+  "source": "https://minecraft.wiki/api.php",
+  "images": [
+    {
+      "file": "The Sift.png",
+      "source_url": "https://minecraft.wiki/images/thumb/The_Sift.png/1600px-The_Sift.png?f60b8",
+      "page": "https://minecraft.wiki/wiki/File%3AThe_Sift.png",
+      "title": "The Sift.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "Header-background-sift.png",
+      "source_url": "https://minecraft.wiki/images/Header-background-sift.png?85513",
+      "page": "https://minecraft.wiki/wiki/File%3AHeader-background-sift.png",
+      "title": "Header-background-sift.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "EnvSprite the-sift.png",
+      "source_url": "https://minecraft.wiki/images/EnvSprite_the-sift.png?8e393",
+      "page": "https://minecraft.wiki/wiki/File%3AEnvSprite_the-sift.png",
+      "title": "EnvSprite the-sift.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "The Sift Gameplay Discord Embed.png",
+      "source_url": "https://minecraft.wiki/images/The_Sift_Gameplay_Discord_Embed.png?442c6",
+      "page": "https://minecraft.wiki/wiki/File%3AThe_Sift_Gameplay_Discord_Embed.png",
+      "title": "The Sift Gameplay Discord Embed.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "file": "Wiki-logo-sift.png",
+      "source_url": "https://minecraft.wiki/images/Wiki-logo-sift.png?c64da",
+      "page": "https://minecraft.wiki/wiki/File%3AWiki-logo-sift.png",
+      "title": "Wiki-logo-sift.png",
+      "description": null,
+      "creator": null,
+      "license": null,
+      "license_url": null
+    }
+  ]
+}
